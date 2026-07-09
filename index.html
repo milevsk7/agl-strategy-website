@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGL Strategy — AI adoption, done right</title>
+<meta name="description" content="AGL Strategy helps companies adapt to AI, grow through it, and leverage the data they already have.">
+
+<!-- Fonts: Newsreader (serif display), IBM Plex Sans (body), IBM Plex Mono (labels/data) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* ---- Color tokens ---- */
+    --navy: #10182A;        /* primary dark surface */
+    --navy-soft: #1B2540;   /* secondary dark surface */
+    --paper: #F4F4F1;       /* light section background */
+    --white: #FFFFFF;
+    --ink: #10182A;         /* body text on light bg */
+    --slate: #5B6472;       /* secondary text */
+    --slate-light: #8A93A3;
+    --brass: #C9A227;       /* primary accent */
+    --brass-soft: rgba(201, 162, 39, 0.12);
+    --line: #E2E1DB;
+
+    /* ---- Type tokens ---- */
+    --font-display: 'Newsreader', serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  img, svg { display: block; max-width: 100%; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------------- NAV ---------------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(16, 24, 42, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-badge {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--brass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--brass);
+  }
+
+  .logo-word {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .logo-word span { color: var(--slate-light); letter-spacing: 2px; margin-left: 8px; }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    color: var(--slate-light);
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--brass); }
+
+  /* ---------------- HERO ---------------- */
+  .hero {
+    background: var(--navy);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    padding: 96px 0 140px;
+  }
+
+  .hero-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 24px;
+  }
+
+  h1.headline {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.08;
+    max-width: 780px;
+    letter-spacing: -0.5px;
+  }
+
+  h1.headline em {
+    font-style: italic;
+    color: var(--brass);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: #C6CBD6;
+    max-width: 520px;
+    margin-top: 28px;
+    line-height: 1.65;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 15px 28px;
+    display: inline-block;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: var(--brass);
+    color: var(--navy);
+  }
+  .btn-primary:hover { background: #DDB735; }
+  .btn-ghost {
+    border-color: rgba(255,255,255,0.25);
+    color: var(--white);
+  }
+  .btn-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+  /* Signature graphic: line that resolves from jagged to smooth */
+  .hero-graphic {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    opacity: 0.9;
+  }
+
+  /* ---------------- PILLARS ---------------- */
+  .pillars {
+    padding: 120px 0 100px;
+  }
+
+  .section-head { margin-bottom: 64px; max-width: 620px; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h2.section-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 38px);
+    line-height: 1.2;
+    color: var(--navy);
+  }
+
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .pillar {
+    background: var(--white);
+    padding: 44px 36px;
+    position: relative;
+  }
+
+  .pillar-index {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--slate-light);
+    margin-bottom: 28px;
+  }
+
+  .pillar-letter {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--brass);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  h3.pillar-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .pillar p {
+    color: var(--slate);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ---------------- ABOUT ---------------- */
+  .about {
+    background: var(--navy-soft);
+    color: var(--white);
+    padding: 100px 0;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about p {
+    color: #C6CBD6;
+    font-size: 17px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .about p:last-child { margin-bottom: 0; }
+
+  /* ---------------- CONTACT ---------------- */
+  .contact {
+    padding: 120px 0 100px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+
+  .contact-item {
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-item:last-child { border-bottom: 1px solid var(--line); }
+
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--slate-light);
+    margin-bottom: 8px;
+  }
+
+  .contact-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--navy);
+  }
+
+  .contact-value a:hover { color: var(--brass); }
+
+  .contact-note {
+    color: var(--slate);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 420px;
+  }
+
+  /* ---------------- FOOTER ---------------- */
+  footer {
+    background: var(--navy);
+    color: var(--slate-light);
+    padding: 32px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .pillar-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero { padding: 64px 0 100px; }
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* Visible keyboard focus */
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo-mark">
+      <div class="logo-badge">AGL</div>
+      <div class="logo-word">Strategy <span>/ AI Adoption</span></div>
+    </div>
+    <nav class="nav-links">
+      <a href="#approach">Approach</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">AGL Strategy</span>
+    <h1 class="headline">AI adoption, <em>done right.</em></h1>
+    <p class="hero-sub">We help companies get started with AI the right way — optimizing how they work, improving efficiency, and unlocking more value from the data they already have.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Start a conversation</a>
+      <a href="#approach" class="btn btn-ghost">See our approach</a>
+    </div>
+  </div>
+
+  <!-- Signature graphic: a line that starts jagged (raw, disorganized data)
+       and resolves into a smooth upward trajectory (strategy in motion) -->
+  <div class="hero-graphic">
+    <svg viewBox="0 0 1120 160" width="100%" height="160" preserveAspectRatio="none" role="img" aria-label="Line chart transitioning from disordered to a smooth upward trend">
+      <polyline points="0,110 40,70 70,130 100,60 130,120 160,50 190,100 220,40 250,90"
+                fill="none" stroke="#3A4358" stroke-width="2" />
+      <path d="M250,90 C 400,20 550,10 700,-10 S 950,-70 1120,-95"
+            fill="none" stroke="#C9A227" stroke-width="2.5" transform="translate(0,110)" />
+      <circle cx="250" cy="90" r="4" fill="#C9A227" />
+      <circle cx="620" cy="55" r="4" fill="#C9A227" />
+      <circle cx="1000" cy="25" r="4" fill="#C9A227" />
+    </svg>
+  </div>
+</section>
+
+<section class="pillars" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">Our Approach</span>
+      <h2 class="section-title">Three stages, one straight line from raw data to real results.</h2>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-index">01</div>
+        <span class="pillar-letter">A</span>
+        <h3 class="pillar-title">Adapt</h3>
+        <p>We meet your team and systems where they are, and build an AI roadmap that fits how your business actually works — not a generic playbook.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-index">02</div>
+        <span class="pillar-letter">G</span>
+        <h3 class="pillar-title">Grow</h3>
+        <p>We turn early AI wins into lasting capability: leaner processes, sharper decisions, and fewer hours lost to manual work.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-index">03</div>
+        <span class="pillar-letter">L</span>
+        <h3 class="pillar-title">Leverage</h3>
+        <p>We put your data to work — surfacing the insights and automations that are already sitting inside it, waiting to be used.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-inner">
+    <div>
+      <span class="section-label">About AGL</span>
+      <h2 class="section-title" style="color: var(--white);">A focused partner for your first real steps into AI.</h2>
+    </div>
+    <div>
+      <p>AGL Strategy works with companies who are ready to move past the hype and start using AI in ways that actually change how they operate.</p>
+      <p>We specialize in helping teams get started — assessing where AI fits, building the right processes around it, and making sure the data you already collect starts working harder for you.</p>
+      <p>No jargon, no over-promising. Just a clear path from where you are to where AI can take you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-label">Get In Touch</span>
+      <h2 class="section-title">Let's talk about what AI could do for your business.</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:hello@aglstrategy.com">hello@aglstrategy.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:+10000000000">(000) 000-0000</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Website</div>
+          <div class="contact-value"><a href="https://www.aglstrategy.com">www.aglstrategy.com</a></div>
+        </div>
+      </div>
+      <div class="contact-note">
+        <p>Update the email, phone, and any other details above with your real contact information before this goes live — these are placeholders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 AGL Strategy. All rights reserved.
+</footer>
+
+</body>
+</html>
